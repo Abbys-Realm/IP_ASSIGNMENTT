@@ -23,7 +23,7 @@ h3 {
   font-weight: 600;
 }
 body {
-  marigin: 0;
+  margin: 0;
   background-color: #f5f3ff;
   color: #1e293b;
   font-family: "Poppins", Arial, sans-serif;
@@ -84,7 +84,12 @@ pre {
   background-color: white;
 }
 #contact {
-  background-color: #e8eef6;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    url("../images/contact.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 nav a {
   display: inline-block;
@@ -263,4 +268,44 @@ caption {
 /*  Lists  */
 ul ul {
   list-style-type: square;
+}
+/* ---------- Header ---------- */
+header {
+  background-image:
+    url("../images/pattern.png"), linear-gradient(135deg, #881fa8, #550b55);
+  color: white;
+}
+header h1 {
+  color: white;
+}
+header .tagline {
+  color: rgba(255, 255, 255, 0.85);
+}
+header nav a:link,
+header nav a:visited {
+  color: white;
+  border-color: rgba(255, 255, 255, 0.6);
+}
+header nav a:hover {
+  background-color: rgba(168, 85, 247, 0.15);
+}
+header .btn {
+  background-color: hsl(37, 91%, 55%);
+  color: #a855f7;
+}
+aside {
+  background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
+}
+footer {
+  background-color: #3f223e;
+  color: rgba(255, 255, 255, 0.8);
+}
+dialog::backdrop {
+  background-color: rgba(65, 11, 85, 0.6); /* blue-tinted dimming */
+}
+.card img {
+  opacity: 0.85;
+}
+.card:hover img {
+  opacity: 1;
 }
