@@ -9,12 +9,15 @@
     <meta name="author" content="Abigiya Yonas">
      <link rel= "stylesheet" href="css/style.css">
     <title>Abigya Yonas | Portfolio</title>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700 & display=swap"
+    rel="stylesheet">
     <link rel="icon" type="img/png" href="img/Favicon.png">
   </head>
   <body>
     <header>
     <canvas id="logo" width="120" height="120">Abigiya yonas logo</canvas>
-    <h1 style="color: green; text-align:center;">Abigiya Yonas</h1>
+    <h1>Abigiya Yonas</h1>
     <img src="img\profile.jpg"
     alt="potrait of Abigiya yonas" title="Abigiya yonas" width="200" height="250">
     <p>Software Engineering student and aspiring web developer.</p>
@@ -311,7 +314,7 @@
     <input type="file" id="brief" name="brief">
     <br><br>
     <label for="colour">Preferred website colour:</label>
-    <input type="color" id="colour" name="colour" value="#1f5fa8">
+    <input type="color" id="colour" name="colour" value=" #A855F7">
     <br><br>
     <label for="rating">How much do you like my portfolio? (1-10)</label>
     <input type="range" id="rating" name="rating" min="1" max="10" value="7">
@@ -348,13 +351,13 @@
     <script>
     const canvas = document.getElementById('logo');
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = "#1f5fa8";
+    ctx.fillStyle = " #A855F7";
     ctx.fillRect(0, 0, 120, 120);
     ctx.beginPath();
     ctx.arc(60, 60, 45, 0, 2 * Math.PI);
     ctx.fillStyle = "white";
     ctx.fill();
-    ctx.fillStyle = "#1f5fa8";
+    ctx.fillStyle = " #A855F7";
     ctx.font = "bold 36px Arial";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
