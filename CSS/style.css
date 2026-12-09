@@ -3,19 +3,38 @@ Portfolio stylesheet — Abigiya yonas
  ========================================== */
 /* Palette
 Primary #A855F7 
-Dark #1E293B 
-Accent #C084FC 
-Light #F5F3FF 
+Dark var(--primary-dark) 
+Accent var(--accent) 
+Light var(--bg) 
 */
-/* ---------- Reset ---------- */
+:root {  
+  --primary: #A855F7 ;
+  --primary-dark: #1E293B ;
+  --accent: #C084FC ;
+  --bg: #F5F3FF;
+  --overlay: rgba(255, 255, 255, 0.88);
+  --glow: #fff3dc;
+  --space: 1rem;
+  --radius: 0.5rem;
+  --surface: white;
+  --text: #2c223f;
+  --muted: #6a5a7d;
+
+}
+h2 {
+color: var(--primary);
+}
+.badge {
+color: var(--badge-text, white);  }
+/*   Reset  */
 * {
   box-sizing: border-box;
 }
-/* ---------- Base ---------- */
+/*  Base  */
 html {
   font-size: 16px;
 }
-/* ---------- Headings ---------- */
+/*  Headings  */
 h1,
 h2,
 h3 {
@@ -24,8 +43,8 @@ h3 {
 }
 body {
   margin: 0;
-  background-color: #f5f3ff;
-  color: #1e293b;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: "Poppins", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6;
@@ -66,26 +85,27 @@ pre {
 .tagline {
   text-align: center;
   font-size: 1.2rem;
-  color: #5a6b7d;
+  color: var(--muted);
   letter-spacing: 1px;
 }
 .btn {
-  background-color: #f5f3ff;
+  background-color: var(--bg);
   color: white;
   font-family: inherit;
   font-size: 1rem;
   border: none;
   cursor: pointer;
+  border-radius: var(--radius);
 }
 .btn-secondary {
-  background-color: #5a6b7d;
+  background-color: var(--muted);
 }
 .card {
-  background-color: white;
+  background-color: var(--surface);
 }
 #contact {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    linear-gradient( var(--overlay), var(--overlay)),
     url("../images/contact.jpg");
   background-size: cover;
   background-position: center;
@@ -101,7 +121,7 @@ nav a {
   font-size: 0.9rem;
 }
 .card > p {
-  color: #5a6b7d;
+  color: var(--muted);
 }
 
 h2 + p {
@@ -183,7 +203,7 @@ tbody tr:nth-child(even) {
 main {
   max-width: 900px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--space);
 }
 header {
   text-align: center;
@@ -219,8 +239,9 @@ aside {
   padding: 1rem 1.5rem;
   margin: 1rem 0;
   border: 1px solid #995a9b;
-  border-left: 4px solid #c084fc;
+  border-left: 4px solid var(--accent);
   border: 1px solid #d5dde8;
+  border-radius: var(--radius);
 }
 .card img,
 video {
@@ -253,7 +274,7 @@ textarea {
 table {
   border-collapse: collapse;
   margin: 1rem 0;
-  background-color: white;
+  background-color: var(--surface);
 }
 th,
 td {
@@ -276,7 +297,7 @@ dl {
 dd {
   margin-left: 0;
 }
-/* ---------- Header ---------- */
+/*  Header  */
 header {
   background-image:
     url("../images/pattern.png"), linear-gradient(135deg, #881fa8, #550b55);
@@ -301,7 +322,7 @@ header .btn {
   color: #a855f7;
 }
 aside {
-  background-image: radial-gradient(circle at top left, #fff3dc, white 70%);
+  background-image: radial-gradient(circle at top left, var(--glow), var(--surface) 70%);
 }
 footer {
   background-color: #3f223e;
@@ -379,9 +400,10 @@ a.back-to-top {
   width: 90%;
   max-width: 420px;
   padding: 2rem;
-  background-color: white;
+  background-color: var(--surface);
   border: 1px solid #d5dde8;
   text-align: center;
+  border-radius: var(--radius);
 }
 header {
   display: flex;
@@ -425,8 +447,9 @@ footer p {
 .contact-links p {
   margin: 0;
   padding: 0.4rem 0.8rem;
-  background-color: white;
+  background-color: var(--surface);
   border: 1px solid #d5dde8;
+  border-radius: var(--radius);
 }
 .skillset {
     display: flex;
