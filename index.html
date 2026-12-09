@@ -18,9 +18,10 @@
   <body>
     <header id="top">
     <canvas id="logo" width="120" height="120">Abigiya yonas logo</canvas>
-    <h1>Abigiya Yonas</h1>
     <img src="img\profile.jpg"
     alt="potrait of Abigiya yonas" title="Abigiya yonas" width="200" height="250">
+    <div class="hero-text">
+        <h1>Abigiya Yonas</h1>
     <p class="tagline">Software Engineering student and aspiring web developer.</p>
     <button type="button" class="btn" onclick="document.getElementById('hireDialog').showModal()">Hire me</button>
         <dialog id="hireDialog">
@@ -89,7 +90,7 @@
             </ul>
         </li>
         <li>Web Development
-            <ul circle">
+            <ul>
                 <li><abbr title="HyperText Markup Language">HTML</abbr></li>
                 <li>CSS (learning)</li>
                 <li>JavaScript (next)</li>
@@ -103,20 +104,20 @@
         </li>
     </ul>
     <h3>Skill Levels</h3>
-    <p>
+    <p class="skillset">
         <label for="lvl-html">HTML</label>
         <meter id="lvl-html" value="0.8" min="0" max="1">80%</meter>
     </p>
-    <p>
+    <p class="skillset">
         <label for="lvl-python">Python</label>
         <meter id="lvl-python" value="0.7" min="0" max="1">70%</meter>
     </p>
-    <p>
+    <p class="skillset">
         <label for="lvl-js">JavaScript</label>
         <meter id="lvl-js" value="0.2" min="0" max="1" low="0.3" high="0.7"
         optimum="1">20%</meter>
     </p>
-    <p>
+    <p class="skillset">
         <label for="lvl-C++">C++</label>
         <meter id="lvl-C++" value="0.9" min="0" max="1" optimum="1">90%</meter>
     </p>
@@ -261,12 +262,14 @@
 <section id="contact">
     <h2>Contact</h2>
     <p>Address:<br>Addis Ababa,<br>Ethiopia</p>
+    <div class="contact-links">
     <p>Email: <a href="mailto:abigiyayonass@gmail.com">abigiyayonass@gmail.com</a></p>
     <p>Phone: <a href="tel:+251906139533"> +251&nbsp;906&nbsp;139&nbsp;533 </a></p>
     <p>GitHub: <a href="https://github.com/Abbys-Realm">github.com/Abbys-Realm</a></p>
     <p>LinkedIn: <a
         href="https://www.linkedin.com/in/abigiya-yonas-48a9813b6">linkedin.com/in/abigiya-yonas</a></p>
     <p><a href="Files/Personal_cv.pdf" download>Download my <abbr title="Curriculum Vitae">CV</abbr> (PDF)</a></p>
+    </div>
     <h3>Connect with me</h3>
     <img src="img\connect-with.jpg" usemap="#connectmap"
     alt="Connect banner: GitHub, LinkedIn, Email" width="600" height="200">
