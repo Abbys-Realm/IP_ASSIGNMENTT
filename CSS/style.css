@@ -1,11 +1,8 @@
 
-/*  
-   Portfolio Stylesheet — Abigiya Yonas
-     */
+/* Portfolio Stylesheet — Abigiya Yonas */
 
-/*  
-   1. CSS VARIABLES / COLOR PALETTE
-     */
+
+/* CSS VARIABLES */
 
 :root {
   --primary: #A855F7;
@@ -19,11 +16,12 @@
   --surface: white;
   --text: #2c223f;
   --muted: #6a5a7d;
+  --border: #c5d0de;
+  --table-stripe: #eef2f7;
 }
 
-/*  
-   2. RESET AND BASE STYLES
-     */
+
+/* RESET AND BASE STYLES */
 
 * {
   box-sizing: border-box;
@@ -42,9 +40,8 @@ body {
   line-height: 1.6;
 }
 
-/*  
-   3. TYPOGRAPHY
-     */
+
+/* TYPOGRAPHY */
 
 h1,
 h2,
@@ -98,9 +95,8 @@ pre {
   font-family: "Courier New", monospace;
 }
 
-/*  
-   4. LINKS AND LINK STATES
-     */
+
+/* LINKS AND LINK STATES */
 
 a {
   color: #a855f7;
@@ -124,7 +120,8 @@ a:active {
   color: #b03a2e;
 }
 
-/* Attribute selectors and pseudo-elements */
+
+/* ATTRIBUTE SELECTORS AND PSEUDO-ELEMENTS */
 
 a[href^="https"]::after {
   content: " \2197";
@@ -142,9 +139,8 @@ a[download]::before {
   content: "\2193 ";
 }
 
-/*  
-   5. HEADER AND NAVIGATION
-     */
+
+/* HEADER AND NAVIGATION */
 
 header {
   display: flex;
@@ -227,9 +223,8 @@ header nav a:hover {
   background-color: rgba(168, 85, 247, 0.15);
 }
 
-/*  
-   6. BUTTONS
-     */
+
+/* BUTTONS */
 
 .btn {
   background-color: var(--bg);
@@ -267,9 +262,8 @@ header .btn {
   background-color: #504466;
 }
 
-/*  
-   7. MAIN CONTENT AND LAYOUT
-     */
+
+/* MAIN CONTENT AND LAYOUT */
 
 main {
   max-width: 900px;
@@ -283,9 +277,8 @@ aside {
   padding: 1.5rem;
 }
 
-/*  
-   8. CARDS AND CONTENT
-     */
+
+/* CARDS AND CONTENT */
 
 .card {
   position: relative;
@@ -298,6 +291,8 @@ aside {
 
   border: 1px solid #d5dde8;
   border-radius: var(--radius);
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card > p {
@@ -322,15 +317,15 @@ video {
 
 .card img {
   opacity: 0.85;
+  transition: opacity 0.3s ease;
 }
 
 .card:hover img {
   opacity: 1;
 }
 
-/*  
-   9. ASIDE AND SPECIAL CONTENT
-     */
+
+/* ASIDE AND SPECIAL CONTENT */
 
 aside {
   border-left: 6px solid hsl(37, 91%, 55%);
@@ -352,9 +347,8 @@ h2 + p::first-line {
   font-weight: 600;
 }
 
-/*  
-   10. IMAGES, VIDEO AND IFRAME
-     */
+
+/* IMAGES, VIDEO AND IFRAME */
 
 .screenshot {
   float: left;
@@ -367,9 +361,8 @@ iframe {
   max-width: 100%;
 }
 
-/*  
-   11. FORMS AND INPUTS
-     */
+
+/* FORMS AND INPUTS */
 
 input[type="text"],
 input[type="email"],
@@ -403,20 +396,30 @@ abbr[title] {
   text-decoration: underline dotted;
 }
 
-/*  
-   12. TABLES
-     */
+
+/* TABLES */
 
 table {
   border-collapse: collapse;
   margin: 1rem 0;
+  width: 100%;
   background-color: var(--surface);
+  color: var(--text);
 }
 
 th,
 td {
-  border: 1px solid #c5d0de;
+  border: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
+}
+
+thead {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+tbody tr {
+  background-color: var(--surface);
 }
 
 caption {
@@ -425,12 +428,11 @@ caption {
 }
 
 tbody tr:nth-child(even) {
-  background-color: var(--surface);
+  background-color: var(--table-stripe);
 }
 
-/*  
-   13. LISTS
-     */
+
+/* LISTS */
 
 ul ul {
   list-style-type: square;
@@ -450,9 +452,8 @@ dd {
   margin-left: 0;
 }
 
-/*  
-   14. BADGES
-     */
+
+/* BADGES */
 
 .badge {
   position: absolute;
@@ -465,11 +466,12 @@ dd {
   font-size: 0.75rem;
   padding: 0.2rem 0.6rem;
   border-radius: 1rem;
+
+  animation: pulse 1.5s ease-in-out infinite;
 }
 
-/*  
-   15. FLOAT AND OVERFLOW
-     */
+
+/* FLOAT AND OVERFLOW */
 
 pre {
   background-color: #22313f;
@@ -478,9 +480,8 @@ pre {
   overflow: auto;
 }
 
-/*  
-   16. POSITIONING AND Z-INDEX
-     */
+
+/* POSITIONING AND Z-INDEX */
 
 a.back-to-top {
   position: fixed;
@@ -520,9 +521,8 @@ dialog::backdrop {
   background-color: rgba(65, 11, 85, 0.6);
 }
 
-/*  
-   17. FLEXBOX
-     */
+
+/* FLEXBOX */
 
 footer {
   display: flex;
@@ -563,9 +563,8 @@ footer p {
   gap: 1rem;
 }
 
-/*  
-   18. CSS GRID
-     */
+
+/* CSS GRID */
 
 .project-grid {
   display: grid;
@@ -583,64 +582,162 @@ footer p {
   column-gap: 2rem;
   row-gap: 1rem;
 }
-   
+
+
+/* TRANSITIONS */
+
+.btn,
+nav a {
+  transition: background-color 0.3s ease;
+}
+
+
+/* HOVER EFFECTS */
+
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
+}
+
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text {
+  animation: fadeUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#logo {
+  animation: spin 1s ease-out;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* TABLET RESPONSIVENESS */
 
 @media (max-width: 900px) {
-.project-grid {
-  grid-template-columns: repeat(2, 1fr);
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-}
+
+
+/* MOBILE RESPONSIVENESS */
+
 @media (max-width: 600px) {
   header {
     flex-direction: column;
+  }
+
+  .hero-text,
+  .hero-text h1,
+  .hero-text .tagline {
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .screenshot {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+
+  section,
+  aside {
+    padding: 1rem;
+  }
+
+  nav a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  footer {
+    flex-direction: column;
+  }
 }
-.hero-text,
-.hero-text h1,
-.hero-text .tagline {
-  text-align: center;
-}
-h1 {
-  font-size: 2rem;
-}
-.project-grid,
-.skills-grid {
-  grid-template-columns: 1fr;
-}
-.screenshot {
-  float: none;
-  width: 100%;
-  margin: 0 0 1rem;
-}
-section,
-aside {
-  padding: 1rem;
-}
-nav a {
-  padding: 0.3rem 0.6rem;
-  font-size: 0.8rem;
-}
-footer {
-  flex-direction: column;
-}
-}
+
+
+/* DARK MODE */
+
 @media (prefers-color-scheme: dark) {
-:root {
-  --primary: #3c225b;  
-  --text: #e4e9f0;
-  --muted: #a9b6c6;
-  --bg: #1b0f22;
-  --surface: #251b35;
-  --border: #3e2c4d;
-  --overlay: rgba(15, 23, 34, 0.9);
-  --glow: #3a2e17;
+  :root {
+    --primary: #3c225b;
+    --text: #e4e9f0;
+    --muted: #a9b6c6;
+    --bg: #1b0f22;
+    --surface: #251b35;
+    --border: #3e2c4d;
+    --table-stripe: #302440;
+    --overlay: rgba(15, 23, 34, 0.9);
+    --glow: #3a2e17;
+  }
+
+  mark {
+    color: var(--text);
+  }
 }
-mark {
-  color: var(--text);
-}
-}
+
+
+/* TOUCH SCREEN DEVICES */
+
 @media (pointer: coarse) {
   .btn,
   nav a {
     min-height: 44px;
-    }
+  }
 }
